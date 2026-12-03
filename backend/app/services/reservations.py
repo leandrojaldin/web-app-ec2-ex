@@ -7,6 +7,10 @@ from .errors import BusinessRuleError, InvalidInputError, NotFoundError
 from .guests import get_guest
 from .rooms import get_room
 
+import descuentos.py 
+from descuentos import (sinDescuento , masDias)
+
+
 HOTEL_TIMEZONE = timezone(timedelta(hours=-4))
 ACTIVE_STATUSES = ("confirmed", "checked_in")
 MAX_ACTIVE_RESERVATIONS = 3
@@ -14,6 +18,11 @@ MIN_DISCOUNT_NIGHTS = 7
 LONG_STAY_DISCOUNT = Decimal("0.10")
 CANCELLATION_NOTICE = timedelta(hours=48)
 
+
+def selccionar_estrategia(noches , si_extiende):
+    if noches >= 7:
+        return masDias()
+    return sinDescuento()
 
 def hotel_now():
     return datetime.now(HOTEL_TIMEZONE)
